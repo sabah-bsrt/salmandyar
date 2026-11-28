@@ -2,30 +2,63 @@
 
 **Smart Companionship for a Better Life**
 
-Salmandyar is a responsive web application designed to support older adults by providing a user-friendly digital platform for senior assistance and companionship.
+Salmandyar is a responsive web application designed to support older adults by providing a simple, accessible, and user-friendly digital platform for senior assistance and companionship.
+
+The project focuses on creating an intuitive experience that helps older adults navigate useful services, manage their profiles, and explore different categories of assistance.
 
 ## About the Project
 
-The goal of Salmandyar is to create an accessible and easy-to-use platform that can help older adults access useful services and support.
+The main goal of Salmandyar is to make digital services more accessible to older adults through a clear interface, straightforward navigation, and user-friendly design.
 
-This project is currently under development. The current focus is on building the frontend interface and implementing the main user authentication pages.
+The application is being developed with a focus on usability, responsive layouts, and an accessible user experience across different screen sizes.
 
 ## Current Features
 
+### User Authentication Interfaces
 - Welcome page
 - User Login page
 - User Sign Up page
 - Forgot Password page
-- Responsive layout for different screen sizes
-- Form input validation using HTML and React
+- Form input validation
+- User registration form with personal information fields
+
+### Home & Navigation
+- Personalized Home page interface
+- Service categories with icons and labels:
+  - House Duties
+  - Financial Duties
+  - Spending Time
+  - Education
+  - Others
+- Reusable Bottom Navigation
+- Side Menu for accessing additional sections
+
+### Additional Sections
+- Profile page with editable user information
+- FAQ page with expandable questions and answers
+- Favourites section
+- Duties section
+- Done Duties navigation option
+
+### User Data
+- Basic user information is stored locally using browser Local Storage.
+- Registered user information is used to support the profile interface.
+- Passwords are not stored in Local Storage.
+
+### Responsive Design
+- Mobile-first interface
+- Responsive layouts for different screen sizes
+- Consistent visual design and navigation components
 
 ## Technologies Used
 
-- **React.js** – Building the user interface
-- **JavaScript** – Application logic
-- **HTML5** – Page structure
-- **CSS3** – Styling and responsive design
+- **React.js** – Building reusable UI components and application interfaces
+- **JavaScript (ES6+)** – Application logic and interactions
+- **HTML5** – Structuring application content
+- **CSS3** – Styling and responsive layouts
 - **Vite** – Development environment and build tool
+- **Lucide React** – Icons and visual elements
+- **Browser Local Storage** – Local storage of user information
 - **Git & GitHub** – Version control and project management
 
 ## Project Structure
@@ -36,10 +69,16 @@ Salmandyar/
 ├── src/
 │   ├── assets/
 │   ├── components/
+│   │   ├── BottomNav.jsx
+│   │   └── SideMenu.jsx
 │   ├── pages/
+│   │   ├── Welcome.jsx
 │   │   ├── Login.jsx
 │   │   ├── Signup.jsx
-│   │   └── ForgotPassword.jsx
+│   │   ├── ForgotPassword.jsx
+│   │   ├── Home.jsx
+│   │   ├── Profile.jsx
+│   │   └── FAQ.jsx
 │   ├── App.jsx
 │   ├── App.css
 │   └── main.jsx
@@ -48,67 +87,33 @@ Salmandyar/
 └── vite.config.js
 ```
 
-## Getting Started
-
-Follow these steps to run the project locally.
-
-### Prerequisites
-
-Make sure you have the following installed:
-
-- [Node.js](https://nodejs.org/)
-- npm (included with Node.js)
-- [Git](https://git-scm.com/)
-
-### Installation
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/YOUR_USERNAME/Salmandyar.git
-```
-
-2. Navigate to the project directory:
-
-```bash
-cd Salmandyar
-```
-
-3. Install dependencies:
-
-```bash
-npm install
-```
-
-4. Start the development server:
-
-```bash
-npm run dev
-```
-
-5. Open the local URL displayed in your terminal, usually:
-
-```text
-http://localhost:5173
-```
+*Note: The project structure may evolve as development continues.*
 
 ## Development Status
 
 **Status: In Progress**
 
-The current version focuses on frontend development.
+The project is currently focused on frontend development and user interface implementation.
 
-Planned future improvements include:
+The main pages, navigation components, profile interface, and FAQ section are being developed incrementally.
 
-- User authentication and account management
-- Password recovery functionality
+### Planned Improvements
+
 - Backend development and database integration
-- Additional senior assistance features
-- Accessibility improvements
+- Secure user authentication and account management
+- Functional password recovery
+- Persistent user profile management
+- Implementation of service and duty management features
+- Functional favourites and completed duties sections
+- Further accessibility and usability improvements
 
-## Note
+## Important Note
 
-This project is currently a frontend prototype. Authentication forms and password recovery interfaces are not yet connected to a backend service.
+Salmandyar is currently a frontend prototype.
+
+User registration and profile information are handled locally through browser Local Storage. Authentication, password recovery, and other account-related operations are not yet connected to a backend service.
+
+Local Storage is intended for development and demonstration purposes only and is not suitable for securely storing sensitive personal information in a production application.
 
 ## Author
 
