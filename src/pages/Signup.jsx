@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import "./Signup.css";
 
@@ -35,12 +36,22 @@ function Signup() {
     event.preventDefault();
 
     const formData = new FormData(event.target);
-    const data = Object.fromEntries(formData.entries());
 
-    data.diseases = selectedDiseases;
+    const userData = Object.fromEntries(formData.entries());
 
-    console.log("Signup data:", data);
-    alert("Signup form submitted!");
+    // Add the selected diseases to the user data
+    userData.diseases = selectedDiseases;
+
+    // Do not save the password in localStorage
+    delete userData.password;
+
+    // Save user information in the browser
+    localStorage.setItem("salmandyarUser", JSON.stringify(userData));
+
+    alert("Your account information has been saved!");
+
+    // Navigate to Home
+    window.location.href = "/home";
   }
 
   return (
@@ -74,6 +85,18 @@ function Signup() {
               id="lastName"
               name="lastName"
               placeholder="Enter your last name"
+              required
+            />
+          </div>
+
+          {/* Email */}
+          <div className="form-group">
+            <label htmlFor="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email address"
               required
             />
           </div>
@@ -136,8 +159,8 @@ function Signup() {
 
           {/* User Type */}
           <div className="form-group">
-            <label htmlFor="user-type">User Type</label>
-            <select id="user-type" name="user-type" required defaultValue="">
+            <label htmlFor="userType">User Type</label>
+            <select id="userType" name="userType" required defaultValue="">
               <option value="" disabled>Select User Type</option>
               <option value="Student">Student</option>
               <option value="Senior">Senior</option>

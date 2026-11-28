@@ -1,0 +1,125 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.home-page {
+  min-height: 100vh;
+  background-color: #e9e3e6;
+  padding-bottom: 90px;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.home-header {
+  height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px;
+}
+
+.brand-name {
+  color: #737b0b;
+  font-size: 25px;
+  font-weight: normal;
+  margin: 0;
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.menu-button {
+  background: transparent;
+  border: none;
+  color: #737b0b;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-button svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 2.5;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 20px 35px;
+}
+
+.home-content h2 {
+  color: #53600b;
+  font-size: 29px;
+  font-weight: normal;
+  margin: 10px 0 32px;
+  text-align: center;
+}
+
+.category-list {
+  width: 100%;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 23px;
+}
+
+.category-button {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  background-color: #fffdf0;
+  border: 1px solid #999b39;
+  border-radius: 11px;
+
+  color: #69700c;
+  font-family: inherit;
+  font-size: 17px;
+
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.category-button svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+
+.category-button:hover {
+  background-color: #f5f0c9;
+  transform: translateY(-2px);
+}
+
+@media (min-width: 768px) {
+  .home-page {
+    max-width: 500px;
+    min-height: 100vh;
+    margin: 0 auto;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+  }
+
+  .home-header {
+    padding: 0 35px;
+  }
+
+  .category-list {
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-name {
+    font-size: 22px;
+  }
+
+  .category-button {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,260 @@
+
+.profile-page {
+  min-height: 100vh;
+  background-color: #e9e3e6;
+  padding: 25px 20px 105px;
+  font-family: Georgia, "Times New Roman", serif;
+  box-sizing: border-box;
+}
+
+.profile-header {
+  height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px;
+}
+
+.profile-avatar {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: #062e70;
+  color: white;
+}
+
+.profile-avatar svg {
+  width: 43px;
+  height: 43px;
+}
+
+.profile-header h1 {
+  color: #53600b;
+  font-size: 26px;
+  font-weight: normal;
+  margin: 8px 0;
+}
+
+.profile-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.profile-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.profile-section-title h2 {
+  color: #53600b;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.edit-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  background: #062e70;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.profile-details,
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.profile-detail {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 70px;
+  padding: 13px 16px;
+  background-color: #fffdf0;
+  border: 1px solid #999b39;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.profile-detail > svg {
+  width: 24px;
+  height: 24px;
+  color: #737b0b;
+  flex-shrink: 0;
+}
+
+.profile-detail span {
+  color: #777;
+  font-size: 13px;
+}
+
+.profile-detail p {
+  color: #52600b;
+  font-size: 16px;
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-form {
+  padding: 20px;
+  background: #fffdf0;
+  border: 1px solid #999b39;
+  border-radius: 12px;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-field label {
+  color: #53600b;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.profile-field input,
+.profile-field select,
+.profile-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  background: white;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.profile-field textarea {
+  resize: vertical;
+}
+
+.profile-field input:focus,
+.profile-field select:focus,
+.profile-field textarea:focus {
+  outline: none;
+  border-color: #347c68;
+}
+
+.profile-field small {
+  color: #777;
+  font-size: 12px;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.save-button,
+.cancel-button {
+  flex: 1;
+  min-height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.save-button {
+  background: #347c68;
+  color: white;
+}
+
+.cancel-button {
+  background: #ddd;
+  color: #333;
+}
+
+.profile-message {
+  padding: 12px;
+  margin-bottom: 15px;
+  background: #e3f2e8;
+  color: #285c50;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.profile-empty {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  color: #53600b;
+}
+
+.profile-empty a {
+  padding: 12px 20px;
+  background: #347c68;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+@media (min-width: 768px) {
+  .profile-page {
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+  }
+}
+
+@media (max-width: 360px) {
+  .profile-section-title h2 {
+    font-size: 17px;
+  }
+
+  .edit-button {
+    font-size: 12px;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+}
+
+.profile-header {
+  position: relative;
+}
+
+.profile-menu-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #737b0b;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.profile-menu-button svg {
+  width: 27px;
+  height: 27px;
+}

@@ -1,0 +1,85 @@
+.duties-page {
+  min-height: 100vh;
+  background-color: #f3eff0;
+  padding: 25px 20px 100px;
+}
+
+.duties-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.duties-header h1 {
+  color: #737b0b;
+  font-size: 25px;
+  margin: 0;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: #737b0b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+}
+
+.back-button svg {
+  width: 25px;
+  height: 25px;
+}
+
+.duties-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.duties-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.duty-item {
+  background-color: #fffaf0;
+  border: 1px solid #a1a56a;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.duty-title {
+  color: #333;
+  font-size: 16px;
+}
+
+.favorite-button {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+}
+
+.favorite-button svg {
+  width: 23px;
+  height: 23px;
+}
+
+.favorite-button.active {
+  color: #e6a800;
+}
+
+.no-duties {
+  text-align: center;
+  color: #666;
+  margin-top: 40px;
+}
