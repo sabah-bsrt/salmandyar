@@ -5,7 +5,7 @@ import "./BottomNav.css";
 function BottomNav() {
   return (
     <nav className="bottom-nav">
-      <a href="/done-duties" className="bottom-nav-item">
+      <a href="/my-duties" className="bottom-nav-item">
         <CheckCheck />
         <span>Done Duties</span>
       </a>

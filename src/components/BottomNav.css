@@ -40,10 +40,3 @@
   background-color: #174583;
 }
 
-@media (min-width: 768px) {
-  .bottom-nav {
-    max-width: 500px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-}

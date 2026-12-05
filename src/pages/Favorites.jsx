@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Star, ArrowLeft } from "lucide-react";
+import { Star, Menu } from "lucide-react";
 
 import BottomNav from "../components/BottomNav";
 import SideMenu from "../components/SideMenu";
@@ -36,19 +36,23 @@ function Favorites() {
     <div className="favorites-page">
 
       <header className="favorites-header">
+        <h1>Salmandyar</h1>
         <button
-          className="back-button"
-          onClick={() => (window.location.href = "/home")}
-          aria-label="Back to Home"
+          type="button"
+          className="menu-button"
+          onClick={() => setIsMenuOpen(true)}
+          aria-label="Open menu"
         >
-          <ArrowLeft />
+          <Menu />
         </button>
 
-        <h1>My Favorites</h1>
+        
       </header>
 
       <main className="favorites-content">
-
+        
+        <h2>My Favorites</h2>
+        
         {favorites.length > 0 ? (
           <div className="duties-list">
 
@@ -56,9 +60,7 @@ function Favorites() {
               <div className="duty-item" key={duty.id}>
 
                 <div className="favorite-duty-info">
-                  <span className="duty-title">
-                    {duty.title}
-                  </span>
+                  <span className="duty-title">{duty.title}</span>
 
                   <small>{duty.category}</small>
                 </div>
@@ -68,7 +70,7 @@ function Favorites() {
                   onClick={() => removeFavorite(duty.id)}
                   aria-label="Remove from favorites"
                 >
-                  <Star fill="currentColor" />
+                <Star fill="currentColor" />
                 </button>
 
               </div>

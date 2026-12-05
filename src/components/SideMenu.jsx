@@ -1,13 +1,5 @@
 
-import {
-  X,
-  Heart,
-  ListTodo,
-  UserRound,
-  CircleHelp,
-  LogOut
-} from "lucide-react";
-
+import { X, Heart, ListTodo, UserRound, CircleHelp, LogOut } from "lucide-react";
 import "./SideMenu.css";
 
 function SideMenu({ isOpen, onClose }) {
@@ -28,14 +20,14 @@ function SideMenu({ isOpen, onClose }) {
         </button>
 
         <nav className="side-menu-links">
-          <a href="/favourites" onClick={onClose}>
+          <a href="/favorites" onClick={onClose}>
             <Heart />
             <span>Favourites</span>
           </a>
 
-          <a href="/duties" onClick={onClose}>
+          <a href="/my-duties" onClick={onClose}>
             <ListTodo />
-            <span>Duties</span>
+            <span>My Duties</span>
           </a>
 
           <a href="/profile" onClick={onClose}>

@@ -1,0 +1,239 @@
+
+.available-requests-page {
+  min-height: 100vh;
+  background-color: #f3eff0;
+  padding: 25px 20px 100px;
+  box-sizing: border-box;
+}
+
+/* Header */
+
+.available-requests-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.available-requests-header h1 {
+  flex: 1;
+  color: #737b0b;
+  font-size: 24px;
+  margin: 0;
+}
+
+.requests-refresh-button {
+  background: none;
+  border: none;
+  color: #737b0b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+/* Main Content */
+
+.available-requests-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.requests-intro {
+  color: #666;
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+
+/* Request List */
+
+.available-requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.available-request-card {
+  background-color: #fffaf0;
+  border: 1px solid #a1a56a;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+/* Card Header */
+
+.available-request-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.available-request-top h3 {
+  color: #30364b;
+  font-size: 18px;
+  margin: 0 0 7px;
+}
+
+.available-request-category {
+  color: #737b0b;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Status */
+
+.request-status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.request-status.pending {
+  background-color: #f5e9c9;
+  color: #8a6515;
+}
+
+.request-status.accepted {
+  background-color: #e3edda;
+  color: #486b35;
+}
+
+.request-date {
+  color: #888;
+  font-size: 12px;
+  margin: 15px 0;
+}
+
+/* Hidden Contact Information */
+
+.request-accept-area {
+  border-top: 1px solid #e5e1d5;
+  padding-top: 15px;
+}
+
+.contact-hidden-message {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 15px;
+}
+
+/* Accept Button */
+
+.accept-duty-button {
+  width: 100%;
+  background-color: #737b0b;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.accept-duty-button:hover {
+  background-color: #5d6408;
+}
+
+/* Elder Contact Details */
+
+.elder-contact-details {
+  border-top: 1px solid #e5e1d5;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.elder-contact-details h4 {
+  color: #30364b;
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.elder-contact-details p {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.elder-contact-details svg {
+  color: #737b0b;
+  flex-shrink: 0;
+}
+
+/* Accepted Confirmation */
+
+.accepted-confirmation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #486b35;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+/* Empty State */
+
+.no-available-requests {
+  background-color: #fffaf0;
+  border: 1px solid #e2dfd0;
+  border-radius: 14px;
+  padding: 35px 20px;
+  text-align: center;
+  color: #777;
+}
+
+.no-available-requests svg {
+  color: #a1a56a;
+}
+
+.no-available-requests h3 {
+  color: #30364b;
+  margin: 12px 0 8px;
+}
+
+.no-available-requests p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Message */
+
+.requests-message {
+  background-color: #e3edda;
+  color: #486b35;
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .available-requests-page {
+    padding: 20px 15px 100px;
+  }
+
+  .available-requests-header h1 {
+    font-size: 21px;
+  }
+
+  .available-request-card {
+    padding: 16px;
+  }
+
+  .available-request-top h3 {
+    font-size: 16px;
+  }
+}
+

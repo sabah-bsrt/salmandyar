@@ -1,9 +1,18 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Signup.css";
+import {
+  calculateAge,
+  initializeDemoUsers,
+  registerUser,
+} from "../utils/dutyStorage";
 
 function Signup() {
   const [selectedDiseases, setSelectedDiseases] = useState([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    initializeDemoUsers();
+  }, []);
 
   const diseases = [
     "Diabetes",
@@ -34,38 +43,55 @@ function Signup() {
 
   function handleSubmit(event) {
     event.preventDefault();
+    setError("");
 
     const formData = new FormData(event.target);
-
     const userData = Object.fromEntries(formData.entries());
 
-    // Add the selected diseases to the user data
+    // Calculate age using the date of birth
+    const age = calculateAge(userData.birthDate);
+
+    if (age === null) {
+      setError("Please enter a valid date of birth.");
+      return;
+    }
+
+    // Check minimum age according to user type
+    if (userData.userType === "student" && age < 17) {
+      setError("Students must be at least 17 years old.");
+      return;
+    }
+
+    if (userData.userType === "elder" && age < 55) {
+      setError("Seniors must be at least 55 years old.");
+      return;
+    }
+
+    userData.age = age;
     userData.diseases = selectedDiseases;
 
-    // Do not save the password in localStorage
-    delete userData.password;
+    // Prototype only: password is stored for local demo login
+    const result = registerUser(userData);
 
-    // Save user information in the browser
-    localStorage.setItem("salmandyarUser", JSON.stringify(userData));
+    if (!result.success) {
+      setError(result.message);
+      return;
+    }
 
-    alert("Your account information has been saved!");
-
-    // Navigate to Home
+    alert("Your account has been created successfully!");
     window.location.href = "/home";
   }
 
   return (
     <div className="signup-page">
       <div className="signup-card">
-
         <h1>Create Your Account</h1>
+
         <p className="signup-description">
           Join Salmandyar today
         </p>
 
         <form className="signup-form" onSubmit={handleSubmit}>
-
-          {/* First Name */}
           <div className="form-group">
             <label htmlFor="firstName">First Name</label>
             <input
@@ -77,7 +103,6 @@ function Signup() {
             />
           </div>
 
-          {/* Last Name */}
           <div className="form-group">
             <label htmlFor="lastName">Last Name</label>
             <input
@@ -89,7 +114,6 @@ function Signup() {
             />
           </div>
 
-          {/* Email */}
           <div className="form-group">
             <label htmlFor="email">Email Address</label>
             <input
@@ -101,7 +125,6 @@ function Signup() {
             />
           </div>
 
-          {/* Address */}
           <div className="form-group">
             <label htmlFor="address">Address</label>
             <textarea
@@ -112,7 +135,6 @@ function Signup() {
             />
           </div>
 
-          {/* Phone */}
           <div className="form-group">
             <label htmlFor="phone">Mobile Phone</label>
             <input
@@ -124,7 +146,6 @@ function Signup() {
             />
           </div>
 
-          {/* Password */}
           <div className="form-group">
             <label htmlFor="password">Password</label>
             <input
@@ -133,43 +154,61 @@ function Signup() {
               name="password"
               placeholder="Create a password"
               required
+              minLength={6}
             />
           </div>
 
-          {/* Gender */}
           <div className="form-group">
             <label htmlFor="gender">Gender</label>
-            <select id="gender" name="gender" required defaultValue="">
-              <option value="" disabled>Select gender</option>
+            <select
+              id="gender"
+              name="gender"
+              required
+              defaultValue=""
+            >
+              <option value="" disabled>
+                Select gender
+              </option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
             </select>
           </div>
 
-          {/* Date of Birth */}
           <div className="form-group">
             <label htmlFor="birthDate">Date of Birth</label>
             <input
               type="date"
               id="birthDate"
               name="birthDate"
+              max={new Date().toLocaleDateString("en-CA")}
               required
             />
           </div>
 
-          {/* User Type */}
           <div className="form-group">
             <label htmlFor="userType">User Type</label>
-            <select id="userType" name="userType" required defaultValue="">
-              <option value="" disabled>Select User Type</option>
-              <option value="Student">Student</option>
-              <option value="Senior">Senior</option>
+            <select
+              id="userType"
+              name="userType"
+              required
+              defaultValue=""
+            >
+              <option value="" disabled>
+                Select User Type
+              </option>
+              <option value="student">Student</option>
+              <option value="elder">Senior</option>
             </select>
+
+            <p className="form-hint">
+              Students must be at least 17 years old.
+              Seniors must be at least 55 years old.
+            </p>
           </div>
 
-          {/* Diseases */}
           <div className="form-group">
             <label>Medical Conditions</label>
+
             <p className="form-hint">
               Select all that apply
             </p>
@@ -190,16 +229,20 @@ function Signup() {
             </div>
           </div>
 
+          {error && (
+            <p className="signup-error" role="alert">
+              {error}
+            </p>
+          )}
+
           <button type="submit" className="signup-submit">
             Create Account
           </button>
-
         </form>
 
         <p className="login-text">
           Already have an account? <a href="/login">Log In</a>
         </p>
-
       </div>
     </div>
   );

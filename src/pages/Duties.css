@@ -1,40 +1,49 @@
+
+/* Main Page */
 .duties-page {
   min-height: 100vh;
   background-color: #f3eff0;
   padding: 25px 20px 100px;
+  box-sizing: border-box;
 }
 
+/* Header */
 .duties-header {
+  height: 85px;
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 30px;
+  padding: 0 28px;
 }
 
 .duties-header h1 {
   color: #737b0b;
   font-size: 25px;
+  font-weight: normal;
   margin: 0;
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
 }
 
-.back-button {
-  background: none;
+.menu-button {
+  background: transparent;
   border: none;
   color: #737b0b;
   cursor: pointer;
-  display: flex;
-  align-items: center;
   padding: 8px;
 }
 
-.back-button svg {
-  width: 25px;
-  height: 25px;
-}
-
+/* Duties Content */
 .duties-content {
   max-width: 700px;
   margin: 0 auto;
+}
+
+.duties-content > h2 {
+  color: #53600b;
+  font-size: 29px;
+  font-weight: normal;
+  margin: 10px 0 32px;
+  text-align: center;
 }
 
 .duties-list {
@@ -43,30 +52,57 @@
   gap: 15px;
 }
 
-.duty-item {
+/* Individual Duty Card */
+.duty-card {
   background-color: #fffaf0;
   border: 1px solid #a1a56a;
   border-radius: 12px;
   padding: 16px 18px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
 }
 
-.duty-title {
-  color: #333;
+.duty-card:hover {
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.duty-card h3 {
+  color: #333333;
   font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
 }
 
+/* Favorite Button */
 .favorite-button {
   background: none;
   border: none;
-  color: #999;
+  color: #999999;
   cursor: pointer;
   display: flex;
   align-items: center;
-  padding: 5px;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.favorite-button:hover {
+  background-color: #f0eddc;
+  transform: scale(1.1);
 }
 
 .favorite-button svg {
@@ -74,12 +110,108 @@
   height: 23px;
 }
 
-.favorite-button.active {
-  color: #e6a800;
-}
-
+/* Empty State */
 .no-duties {
   text-align: center;
-  color: #666;
+  color: #666666;
   margin-top: 40px;
+  font-size: 15px;
+}
+
+/* No Request Popup */
+
+.no-request-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.no-request-popup {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: #fffaf0;
+  border-radius: 18px;
+  padding: 35px 25px 25px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+  animation: popup-appear 0.2s ease-out;
+}
+
+.no-request-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: none;
+  background: none;
+  color: #777;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.no-request-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #f5e9c9;
+  color: #94701d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+
+.no-request-icon span {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.no-request-popup h2 {
+  color: #30364b;
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+
+.no-request-popup p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.no-request-popup p strong {
+  color: #737b0b;
+}
+
+.no-request-ok {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #737b0b;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.no-request-ok:hover {
+  background: #5d6408;
+}
+
+@keyframes popup-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

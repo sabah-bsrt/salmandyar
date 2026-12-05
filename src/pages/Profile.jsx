@@ -88,7 +88,7 @@ function Profile() {
   return (
     <div className="profile-page">
       <header className="profile-header">
-        <h1 className="brand-name">Salmandyar</h1>
+        <h1>Salmandyar</h1>
         
         <button
           type="button"

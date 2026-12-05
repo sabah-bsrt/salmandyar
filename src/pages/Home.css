@@ -34,12 +34,6 @@
   padding: 8px;
 }
 
-.menu-button svg {
-  width: 27px;
-  height: 27px;
-  stroke-width: 2.5;
-}
-
 .home-content {
   display: flex;
   flex-direction: column;
@@ -95,31 +89,4 @@
 .category-button:hover {
   background-color: #f5f0c9;
   transform: translateY(-2px);
-}
-
-@media (min-width: 768px) {
-  .home-page {
-    max-width: 500px;
-    min-height: 100vh;
-    margin: 0 auto;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
-  }
-
-  .home-header {
-    padding: 0 35px;
-  }
-
-  .category-list {
-    max-width: 300px;
-  }
-}
-
-@media (max-width: 360px) {
-  .brand-name {
-    font-size: 22px;
-  }
-
-  .category-button {
-    font-size: 15px;
-  }
 }

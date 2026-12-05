@@ -1,0 +1,113 @@
+
+.request-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.request-modal {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.request-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #555;
+}
+
+.request-modal-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #eef0dc;
+  color: #737b0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+}
+
+.request-modal h2 {
+  color: #30364b;
+  margin-bottom: 10px;
+}
+
+.request-modal-description {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.request-duty-summary {
+  background: #f5f4f1;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 22px 0;
+}
+
+.request-duty-summary span {
+  color: #888;
+  font-size: 12px;
+}
+
+.request-duty-summary h3 {
+  color: #30364b;
+  margin: 8px 0;
+}
+
+.request-duty-summary p {
+  color: #737b0b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.request-modal-message {
+  color: #b33a3a;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.request-modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.request-modal-actions button {
+  flex: 1;
+  padding: 12px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+}
+
+.request-cancel-button {
+  background: #eeeeee;
+  color: #444;
+}
+
+.request-confirm-button {
+  background: #737b0b;
+  color: white;
+}
+
+.request-confirm-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

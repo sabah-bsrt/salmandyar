@@ -6,6 +6,8 @@ import FAQ from "./pages/FAQ";
 import Profile from "./pages/Profile";
 import Duties from "./pages/Duties";
 import Favorites from "./pages/Favorites";
+import MyDuties from "./pages/MyDuties";
+import AvailableRequests from "./pages/AvailableRequests";
 import "./App.css";
 
 function App() {
@@ -19,6 +21,8 @@ function App() {
   if (currentPath === "/profile") return <Profile />;
   if (currentPath === "/duties") return <Duties />;
   if (currentPath === "/favorites") return <Favorites />;
+  if (currentPath === "/my-duties") return <MyDuties />;
+  if (currentPath === "/available-requests") return <AvailableRequests />;
 
   return (
     <div className="welcome-container">
